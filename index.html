@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>スペイン語単語帳</title>
+<meta name="claude:search" content="A Spanish vocabulary book for Japanese speakers, laid out like a printed phrase book. Each row shows a short Spanish phrase on the left and its Japanese meaning on the right. Tapping either edge adds a tally stroke, double tapping removes one. Also has a typing test, yesterday's misses, audio, notes and a progress page. Quiet green and white, with a dark version.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="単語帳"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0f1513" media="(prefers-color-scheme:dark)"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1513);--ink:light-dark(#17211d,#e7ede9);--ac:light-dark(#1b4a3b,#a3d6bd);--sub:light-dark(#55625b,#9aa8a1);--ln:light-dark(#17211d,#5d6b64);--hl:light-dark(#d5dfda,#2c3832);--bd:light-dark(#e8f2f0,#18231f);--on:light-dark(#fff,#0f1513);--y:light-dark(#f7eaa2,#5b5320);--p:light-dark(#f6d3da,#633c49);--b:light-dark(#cbe3f4,#25506a);--sf:Newsreader,Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}input:focus,textarea:focus{outline:0!important;border-bottom:2px solid var(--ac)!important}
+main,nav>div{max-width:680px;margin:auto}section{padding:0 24px 72px}
+[lang=es]{font-family:var(--sf)}.sub{color:var(--sub);font-size:14px}
+.go,.ol{display:block;width:100%;min-height:52px;border-radius:26px;font-weight:700;border:1px solid var(--ac);color:var(--ac)}.go{background:var(--ac);color:var(--on)}
+button:disabled{opacity:.4;cursor:default}
+input,select,textarea{width:100%;min-height:48px;font-size:16px;background:transparent;border:0;border-bottom:1px solid var(--ln);border-radius:0;padding:8px 0}select{background:var(--bg)}
+.k{color:var(--ac);font-weight:500;border-radius:3px;padding:0 3px;margin:0 -3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.m1{background:var(--y)}.m2{background:var(--p)}.m3{background:var(--b)}.m1,.m2,.m3{color:var(--ink)}
+.t{display:block;color:var(--ac)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 24px 0}nav>div{display:flex;justify-content:space-between;border-bottom:1px solid var(--ln)}
+nav button{padding:11px 0;min-width:64px;font-size:14px;color:var(--sub)}nav button:first-child{text-align:left}nav button:last-child{text-align:right}nav button[aria-current=page]{color:var(--ink);font-weight:700}
+#msg{padding:10px 24px 0}#msg:empty{display:none}#msg button{text-decoration:underline;color:var(--ac);min-height:44px}
+</style>
+<nav aria-label="画面"><div><button data-v="plan">今日やる</button><button data-v="book">単語帳</button><button data-v="data">記録</button></div></nav>
+<main>
+<p id="msg" class="sub" role="status">記録を読み込んでいます…</p>
+<style>
+#book{padding:0 0 72px}
+.tip,.fl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 24px 0}.tip button,.fl button{flex:none;min-height:44px;color:var(--ac);font-size:14px;font-weight:700}
+.st>h2{position:sticky;top:calc(57px + env(safe-area-inset-top));z-index:3;background:var(--bg)}.st>h2{display:flex;align-items:center;gap:8px;padding:9px 24px;min-height:56px;font-size:19px;line-height:1.2;font-weight:700}.st>h2>span{margin-right:auto}.st>h2 small{display:block;font-size:13px;font-weight:400;color:var(--sub)}
+.pl{flex:none;height:44px;display:flex;align-items:center}.pl i{font-style:normal;font-size:14px;font-weight:700;line-height:34px;padding:0 13px;border:1px solid var(--ac);border-radius:18px;color:var(--ac)}.pl[data-mode] i{font-weight:400;color:var(--sub);border-color:var(--hl)}
+.c small{font-size:13px;margin-left:8px;white-space:nowrap}.simple .w .c:not(.inf){min-height:0;height:7px;padding:0}.simple .c:not(.inf)>*,.simple dl{display:none}.simple .mks{margin-top:8px}
+.w{scroll-margin-top:calc(118px + env(safe-area-inset-top))}.top{position:relative}
+.x{display:block;width:100%;text-align:left}.g{display:grid;grid-template-columns:57% 43%;align-items:center;padding:0 24px}.g>:first-child{padding-right:30px}
+.a{background:var(--bd);min-height:46px;padding-block:9px}.a [lang=es]{font-size:20px;line-height:1.25}.a>:last-child{font-size:15px;line-height:1.5}.a>:last-child .k{font-weight:700}
+.c{min-height:40px;padding-block:6px 12px;font-size:14px;line-height:1.4;color:var(--sub)}.c [lang=es]{font-size:17px}.c:empty{min-height:14px;padding:0}
+.e{position:absolute;top:0;bottom:0;width:44px;z-index:1}.e i{position:absolute;top:0;height:var(--h,46px);display:flex;align-items:center;width:12px}.e.l{left:0}.e.l i{left:6px}.e.r{right:0}.e.r i{right:6px}.e:active{background:color-mix(in srgb,var(--ac) 14%,transparent)}.e:focus-visible{outline-offset:-2px}
+.e .z{color:var(--sub);opacity:.55}.e .num{font:500 12px/1 var(--sf);color:var(--ac)}
+@keyframes d{from{stroke-dashoffset:26}to{stroke-dashoffset:0}}.nw{stroke-dasharray:26;animation:d .3s ease-out}
+.sp{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--ac);border-radius:22px;flex:none}.sp svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.sp.on{background:var(--ac);color:var(--on)}
+.top>.sp{position:absolute;z-index:1;left:calc(24px + (100% - 48px)*.57 - 39px);top:calc((var(--h,46px) - 44px)/2)}.top>.sp svg{width:18px;height:18px}.top>.sp.on{background:radial-gradient(circle,var(--ac) 14px,transparent 14.5px)}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;align-items:center;padding:6px 0}.ln [lang=es]{font-size:20px;line-height:1.35}.ln .sp{margin-right:-10px}
+.det{padding:4px 24px 22px}
+dl{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:6px 12px;margin:8px 0;font-size:15px}dt{color:var(--sub);font-size:14px}dd{margin:0}dd [lang=es]{font-size:19px;line-height:1.35}
+.mks{display:flex;align-items:center;gap:8px;margin-top:4px}.mks button{width:44px;height:44px;border-radius:22px;border:1px solid var(--hl);font-size:14px;color:var(--ink)}.mks button[aria-pressed=true]{border:2px solid var(--ink)}
+textarea{min-height:48px;margin-top:6px;border-bottom-color:var(--hl);display:block}
+dialog{width:min(680px,100%);max-width:none;max-height:86dvh;margin:auto auto 0;border:0;border-top:1px solid var(--ln);background:var(--bg);color:var(--ink);padding:16px 24px 28px;overflow:auto}dialog::backdrop{background:#0008}
+.dh{display:flex;justify-content:space-between;align-items:center}.dh button{min-height:44px;color:var(--ac);font-weight:700;font-size:14px}
+.ch{display:flex;flex-wrap:wrap;gap:4px 22px;margin:6px 0 8px}.ch button{min-height:44px;font-size:14px;color:var(--sub)}.ch button[aria-pressed=true]{color:var(--ac);font-weight:700;text-decoration:underline;text-underline-offset:6px}
+#ixg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}#ixg button{display:flex;justify-content:space-between;align-items:baseline;gap:8px;text-align:left;min-height:46px;border-top:1px solid var(--hl);font-size:15px;line-height:1.3}#ixg span{font-size:13px;color:var(--sub);flex:none}
+#ixf{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:12px}#ixf button{color:var(--ac);font-weight:700}
+</style>
+<section id="book" hidden>
+<div class="tip sub" id="tip"><span>端をタップで＋1、続けて2回で−1。<br>左はスペイン語、右は意味の間違い。</span><button id="tipx">わかった</button></div>
+<div class="fl" id="fl" hidden><span id="flt2" class="sub"></span><button id="flx">すべて表示</button></div>
+<div id="list"></div>
+<dialog id="ix" aria-label="索引"><div class="dh"><h2 style="font-size:20px">索引</h2><button id="ixc">閉じる</button></div>
+<input id="find" type="search" placeholder="スペイン語・英語・日本語で探す" aria-label="単語を探す">
+<form id="ixf"><input id="ixno" type="number" inputmode="numeric" min="1" placeholder="番号で移動" aria-label="移動する番号"><button>移動</button></form>
+<div class="ch" id="bfs"><button data-bf="prev">前回の間違い</button><button data-bf="left">左の正の字</button><button data-bf="right">右の正の字</button><button data-bf="mark">マーカー</button></div>
+<div id="ixg"></div></dialog>
+</section>
+<style>
+.big{font:400 76px/1 var(--sf);letter-spacing:-.04em;color:var(--ac);margin-top:26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+h2.h{font-size:18px;line-height:1.4;font-weight:700;margin-top:38px;padding-top:18px;border-top:1px solid var(--ln)}
+.rg{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;margin-top:6px}.rg input{font:400 44px/1.1 var(--sf);height:68px;text-align:center}
+label.f{display:block;margin-top:16px;font-size:14px;color:var(--sub)}
+</style>
+<section id="plan">
+<p class="big" id="rn">0</p><p id="rt">前回間違えた単語</p>
+<div class="two" id="rb"><button class="ol" id="look">一覧で見直す</button><button class="ol" id="dorev">テストする</button></div>
+<h2 class="h">範囲を決めてテスト</h2>
+<div class="rg"><input id="from" type="number" inputmode="numeric" aria-label="開始番号" min="1"><span>〜</span><input id="to" type="number" inputmode="numeric" aria-label="終了番号" min="1"></div>
+<label class="f" for="stg">ステージから選ぶ</label><select id="stg"></select>
+<label class="f" for="flt">出す単語</label><select id="flt"><option value="all">範囲の全部</option><option value="miss">正の字が付いた単語だけ</option><option value="mark">マーカーを引いた単語だけ</option><option value="new">まだやっていない単語だけ</option></select>
+<label class="f" for="ord">順番</label><select id="ord"><option value="no">番号順</option><option value="rnd">ランダム</option><option value="tally">正の字が多い順</option></select>
+<button class="go" id="start" disabled style="margin-top:26px">始める</button>
+<button class="ol" id="weak" hidden style="margin-top:10px"></button>
+<button class="ol" id="resume" hidden style="margin-top:10px"></button>
+</section>
+<style>
+.pg{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--sub)}.pg button{min-height:44px}.pb{height:1px;background:var(--hl)}.pb i{display:block;height:1px;background:var(--ac)}
+.q{font:400 clamp(38px,13vw,68px)/1.02 var(--sf);letter-spacing:-.03em;color:var(--ac);margin:clamp(28px,9vh,84px) 0 14px;overflow-wrap:anywhere}
+#ans{font:400 32px/1.2 var(--sf);height:58px}.acc{display:flex;justify-content:space-between;margin:14px 0 26px}.acc button{width:46px;height:46px;border:1px solid var(--hl);border-radius:23px;font:400 23px/1 var(--sf)}
+.ver{font-weight:700}.es{font:400 56px/1.05 var(--sf);letter-spacing:-.03em;margin-top:26px;overflow-wrap:anywhere}
+</style>
+<section id="drill" hidden></section>
+<style>
+.days{display:flex;align-items:flex-end;gap:4px;height:150px;margin-top:10px}.days div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;color:var(--sub)}.days i{background:var(--bd);display:flex;flex-direction:column;justify-content:flex-end}.days u{display:block;background:var(--ac)}
+.hb{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;margin:9px 0;font-size:15px}.hb>span:nth-child(2){height:10px;background:var(--bd)}.hb i{display:block;height:100%;background:var(--ac)}.hb>:last-child{text-align:right;font-size:14px;color:var(--sub)}
+.wk{display:grid;grid-template-columns:14px minmax(0,1fr) auto 14px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hl)}.wk [lang=es]{font-size:21px}
+</style>
+<section id="data" hidden></section>
+</main>
+<script src="words.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
+const W=Object.fromEntries(WORDS.map(w=>[w.id,w])),BY=Object.fromEntries(WORDS.map(w=>[w.es,w])),S={};
+// 1語の記録：t=左（スペイン語が出ない）、r=右（意味が出ない）の正の字、m=マーカー、n=メモ、log=左の履歴、rl=右の履歴
+const blank=()=>({t:0,r:0,m:0,n:"",log:[],rl:[]});
+const st=id=>S[id]||(S[id]=blank());
+const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const LS={get(k){try{return JSON.parse(localStorage.getItem("tango-"+k))}catch{return null}},set(k,v){try{localStorage.setItem("tango-"+k,JSON.stringify(v))}catch{}}};
+let db=null,base="",loaded=false,view="book",D=null;
+// 保存
+const busy={},dirty={},wait={},failed=new Set();
+async function save(id){
+  clearTimeout(wait[id]);delete wait[id];
+  if(!db){LS.set("rec",S);return}
+  if(busy[id]){dirty[id]=1;return}
+  busy[id]=1;
+  try{do{dirty[id]=0;await db.doc(base+"/"+id).set(JSON.parse(JSON.stringify(S[id])))}while(dirty[id]);failed.delete(id)}catch{failed.add(id)}
+  busy[id]=0;
+  if(failed.size){$("msg").innerHTML=`${failed.size}語の記録を保存できていません。<button id="retry">もう一度保存</button>`;$("retry").onclick=()=>[...failed].forEach(save)}
+  else if($("retry"))$("msg").textContent="";
+}
+const later=id=>{clearTimeout(wait[id]);wait[id]=setTimeout(()=>save(id),450)};
+addEventListener("visibilitychange",()=>{if(document.hidden)Object.keys(wait).forEach(save)});
+const arr=x=>Array.isArray(x)?x.map(String):[];
+const norm=d=>({t:d.t|0,r:d.r|0,m:d.m|0,n:String(d.n||""),log:arr(d.log),rl:arr(d.rl)});
+function ready(m=""){loaded=true;$("msg").textContent=m;$("start").disabled=false;if(view!=="drill")show(view)}
+async function boot(){
+  const slow=setTimeout(()=>{if(!loaded)$("msg").textContent="記録の読み込みに時間がかかっています。つながるまでお待ちください。"},10000);
+  let u=null,uid=null;
+  try{if(window.claude?.use){db=await claude.use("db");u=db&&await claude.use("user")}}catch{db=null}
+  try{uid=u&&await u.id()}catch{}
+  if(!db||!uid){db=null;clearTimeout(slow);for(const[k,v]of Object.entries(LS.get("rec")||{}))S[k]=norm(v);ready();return}
+  base="data/users/"+uid;
+  db.collection(base).onSnapshot(sn=>{
+    const ch=[];
+    sn.docs.forEach(d=>{const i=d.id;if(W[i]&&!busy[i]&&!wait[i]&&!failed.has(i)){const n=norm(d.data());if(JSON.stringify(n)!==JSON.stringify(S[i])){S[i]=n;ch.push(i)}}});
+    if(sn.metadata?.fromCache&&!loaded)return;
+    clearTimeout(slow);
+    if(!loaded)ready();else if(view==="plan"||view==="data")show(view);else if(view==="book")ch.forEach(edge);
+  },()=>{clearTimeout(slow);$("msg").textContent="記録を読み込めませんでした。ページを開き直してください。"});
+}
+// 正の字
+const at=y=>[`M3 ${4+y}H21`,`M12 ${4+y}V${20+y}`,`M12 ${12+y}H19`,`M6 ${11+y}V${20+y}`,`M2 ${20+y}H22`];
+function mark(n,hot,w=12){
+  if(!n)return"";if(n>15)return`<span class="num">${n}</span>`;
+  const a=[];for(let i=0;i<n;i++)a.push(at((i/5|0)*27)[i%5]);const l=hot?a.pop():"",H=Math.ceil(n/5)*27-3;
+  return`<svg class="t" aria-hidden="true" width="${w}" height="${H*w/24}" viewBox="0 0 24 ${H}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="${a.join("")}"/>${l?`<path class="nw" d="${l}"/>`:""}</svg>`;
+}
+const plus=`<svg class="z" aria-hidden="true" width="9" height="9" viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.2" style="margin:auto"><path d="M5 1V9M1 5H9"/></svg>`;
+const eb=(w,s,hot)=>{const n=s==="l"?st(w.id).t:st(w.id).r;return`<button class="e ${s}" data-e="${w.id}:${s}" aria-label="${esc(w.es)} ${s==="l"?"スペイン語が出なかった":"意味が出なかった"} ${n}回。押すと1増え、続けて2回押すと1減る"><i>${mark(n,hot)||plus}</i></button>`};
+function edge(id,s,hot){for(const k of s?[s]:["l","r"]){const b=document.querySelector(`[data-e="${id}:${k}"]`);if(!b)continue;const f=document.activeElement===b,h=b.style.getPropertyValue("--h"),x=document.createElement("div");x.innerHTML=eb(W[id],k,hot);b.innerHTML=x.firstChild.innerHTML;b.setAttribute("aria-label",x.firstChild.getAttribute("aria-label"));if(f)b.focus()}}
+// 端のタップ：1回で＋1。0.35秒以内にもう1回で、押す前より1つ減らす
+let tap=null;
+function hit(id,s){
+  if(!loaded)return;
+  const c=st(id),n=s==="l"?"t":"r",g=s==="l"?"log":"rl",now=performance.now(),t=day();
+  if(tap&&tap.id===id&&tap.s===s&&now-tap.at<350){
+    c[n]=Math.max(0,tap.n-1);c[g]=tap.g.filter((x,i,a)=>!(i===a.length-1&&x===t+":0:hand"));tap=null;edge(id,s);
+  }else{
+    tap={id,s,at:now,n:c[n],g:[...c[g]]};c[n]++;c[g]=[...c[g],t+":0:hand"].slice(-60);edge(id,s,1);
+  }
+  later(id);
+}
+// 音声は audio0〜23.json（25語ずつ、mp3をbase64で格納。p=フレーズ、w=単語、x=例文）
+const au=new Audio(),clip={},packs={};let turn=0;
+const pack=c=>packs[c]??=fetch(`audio${c}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(([d])=>{for(const k in d)clip[k]=URL.createObjectURL(new Blob([Uint8Array.from(atob(d[k]),x=>x.charCodeAt(0))],{type:"audio/mpeg"}))}).catch(e=>{delete packs[c];throw e});
+const near=id=>pack((W[id].no-1)/25|0).catch(()=>{});
+async function play(k,id,r=1){const w=W[id],key=k+id.slice(1),me=++turn;
+  try{if(!clip[key])await pack((w.no-1)/25|0);if(me!==turn)return;au.src=clip[key];au.defaultPlaybackRate=au.playbackRate=r;au.preservesPitch=true;await au.play()}
+  catch(e){if(me!==turn||e?.name==="AbortError")return;on();$("msg").textContent=e?.name==="NotAllowedError"?"もう一度押すと音が出ます。":"音声ファイルを再生できなかったので、端末の読み上げに切り替えました。";if(e?.name!=="NotAllowedError")say(k==="w"?w.es:k==="p"?w.ph.replace(/\*/g,""):w.ex,r)}}
+function say(t,r=1){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices();u.voice=v.find(x=>/^es[-_]MX/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null;u.lang=u.voice?.lang||"es-MX";u.rate=r;speechSynthesis.speak(u)}catch{}}
+// 部品
+// 帯の文の音声：動詞は例文（x）、ほかはフレーズ（p）
+const pk=w=>w.who?"x":"p";
+const spk=(k,id,l)=>`<button class="sp" data-au="${k}:${id}" aria-label="${l}を聞く"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>`;
+const line=(es,ja,k,id,l)=>`<div class="ln"><div><span lang="es">${es}</span><br><span class="sub">${ja}</span></div>${spk(k,id,l)}</div>`;
+const key=(s,id)=>esc(s).replace(/\*(.+?)\*/,(_,x)=>`<b class="k m${id?st(id).m:0}" ${id?`data-hl="${id}"`:""}>${x}</b>`);
+function rel(w){
+  if(w.who)return[w.es,w.ja.replace(/（.*?）/g,""),w.who];
+  const f=w.fam.split(" / ")[0].match(/^([a-záéíóúñü ]+?) ?([^a-záéíóúñü ].*)$/i);if(f)return[f[1],f[2]];
+  if(w.ant)return["⇔ "+w.ant,(BY[w.ant]?.ja||"").replace(/（.*?）/g,"")||"反対の意味"];
+  if(w.syn)return["＝ "+w.syn.replace(/（.*?）/g,""),w.syn.match(/（(.*?)）/)?.[1]||"ほぼ同じ意味"];
+  return null}
+const detail=(w,full=1)=>`${full?line(esc(w.es),`No.${w.no}　${esc(w.ja)}`,"w",w.id,"単語"):line(key(w.ph),key(w.pj),pk(w),w.id,"フレーズ")}${w.who?"":line(esc(w.ex),esc(w.exja),"x",w.id,"例文")}<dl>${[["類義語",w.syn],["対義語",w.ant],["派生語",w.fam]].filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl><div class="mks"><span class="sub">マーカー</span>${["黄","桃","青"].map((c,i)=>`<button class="m${i+1}" data-mk="${w.id}:${i+1}" aria-pressed="${st(w.id).m===i+1}">${c}</button>`).join("")}</div><textarea id="note-${w.id}" data-note="${w.id}" rows="1" aria-label="メモ" placeholder="メモ">${esc(st(w.id).n)}</textarea>`;
+// 前回の間違い：テストは最後の答え、手で付けた分は一番最近付けた日のもの
+const sides=w=>[st(w.id).log,st(w.id).rl];
+function review(){
+  const t=day();let ld="";for(const w of WORDS)for(const l of sides(w))for(const x of l){const d=x.split(":")[0];if(d<t&&d>ld)ld=d}
+  return WORDS.filter(w=>sides(w).some(l=>{if(!l.length)return false;const d=l[l.length-1].split(":")[0];if(d>=t)return false;const f=l.filter(x=>x.startsWith(d+":"));return f.some(x=>/:0:hand$/.test(x))&&d===ld||(f.find(x=>!/:hand$/.test(x))||"").split(":")[1]==="0"}));
+}
+const sum=w=>st(w.id).t+st(w.id).r,weak=()=>WORDS.filter(sum).sort((a,b)=>sum(b)-sum(a));
+// 単語帳
+let bf="",prevSet=null;document.body.classList.toggle("simple",LS.get("mode")!=="full");
+const BF={prev:"前回の間違い",left:"左に正の字がある単語",right:"右に正の字がある単語",mark:"マーカーがある単語"};
+const fit=w=>!bf||(bf==="prev"?prevSet.has(w.id):bf==="left"?st(w.id).t:bf==="right"?st(w.id).r:st(w.id).m);
+function book(){
+  const q=flat($("find").value),cnt=[];
+  $("list").innerHTML=STAGES.map((s,i)=>{
+    const r=WORDS.filter(w=>w.no>=s.from&&w.no<=s.to&&fit(w)&&(!q||flat([w.es,w.en,w.ja,w.ph,w.pj].join(" ").replace(/\*/g,"")).includes(q)));cnt[i]=r.length;
+    return r.length?`<div class="st" id="st${i}"><h2><span>${s.name}<small>${q||bf?r.length+"語":s.from+"〜"+s.to}</small></span><button class="pl" data-mode><i></i></button><button class="pl" data-ix><i>索引</i></button></h2>${r.map(w=>{const c=rel(w);return`<div class="w" data-id="${w.id}"><div class="top">${eb(w,"l")}${eb(w,"r")}${spk(pk(w),w.id,esc(w.ph.replace(/\*/g,"")))}<button class="x" aria-expanded="false"><span class="g a"><span lang="es">${key(w.ph,w.id)}</span><span>${key(w.pj)}</span></span>${c?`<span class="g c${c[2]?" inf":""}"><span><span lang="es">${esc(c[0])}</span>${c[2]?`<small>${c[2]} の形</small>`:""}</span><span>${esc(c[1])}</span></span>`:`<span class="g c"></span>`}</button></div><div class="det" hidden></div></div>`}).join("")}</div>`:""}).join("")||`<p style="padding:24px">合う単語がありません。</p>`;
+  $("ixg").innerHTML=STAGES.map((s,i)=>`<button data-j="${i}" ${cnt[i]?"":"disabled"}>${s.name}<span>${q||bf?cnt[i]:s.from}</span></button>`).join("");
+  $("fl").hidden=!(q||bf);$("flt2").textContent=[bf&&BF[bf],q&&`「${$("find").value.trim()}」`].filter(Boolean).join("・")+`　${cnt.reduce((a,b)=>a+b,0)}語`;
+  $("bfs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.bf===bf));
+  $("tip").hidden=!!LS.get("tip");mode();heights();warm();
+}
+// 表示モード：シンプル（フレーズと訳だけ）／くわしく（派生語・類義語・対義語も出す）
+const simple=()=>LS.get("mode")!=="full";
+function mode(){const o=simple();document.body.classList.toggle("simple",o);document.querySelectorAll("[data-mode]").forEach(b=>{b.firstChild.textContent=o?"シンプル":"くわしく";b.setAttribute("aria-label",`表示：${o?"シンプル":"くわしく"}。押すと切り替え`)})}
+function heights(){const l=[...document.querySelectorAll("#list .top")].map(t=>[t,t.querySelector(".a").offsetHeight]);l.forEach(([t,h])=>{if(h&&h!==46)t.style.setProperty("--h",h+"px")})}
+const filter=b=>{bf=b;if(b==="prev")prevSet=new Set(review().map(w=>w.id));book()};
+$("list").onclick=e=>{
+  const x=e.target.closest("button");if(!x)return;
+  if(x.dataset.e){hit(...x.dataset.e.split(":"));return}
+  if("mode"in x.dataset){const w=document.elementFromPoint(innerWidth/2,150)?.closest(".w"),y=w?.getBoundingClientRect().top;LS.set("mode",simple()?"full":"simple");mode();if(w)scrollBy(0,w.getBoundingClientRect().top-y);return}
+  if("ix"in x.dataset){$("ix").showModal();return}
+  if(x.classList.contains("x")){const p=x.closest(".w"),d=p.querySelector(".det"),o=d.hidden;d.hidden=!o;x.setAttribute("aria-expanded",o);if(o){near(p.dataset.id);d.innerHTML=detail(W[p.dataset.id])}}
+};
+$("tipx").onclick=()=>{LS.set("tip",1);$("tip").hidden=true};
+$("flx").onclick=()=>{$("find").value="";filter("")};
+$("ixc").onclick=()=>$("ix").close();$("ix").onclick=e=>{if(e.target===$("ix"))$("ix").close()};
+$("find").oninput=book;$("find").onkeydown=e=>{if(e.key==="Enter"){$("ix").close();scrollTo(0,0)}};
+$("bfs").onclick=e=>{const b=e.target.dataset.bf;if(b){filter(bf===b?"":b);$("ix").close();scrollTo(0,0)}};
+$("ixg").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("ix").close();const y=$("st"+b.dataset.j).getBoundingClientRect().top+scrollY-document.querySelector("nav").offsetHeight;scrollTo(0,y)};
+$("ixf").onsubmit=e=>{e.preventDefault();const v=$("ixno").value|0;if(!v)return;const w=WORDS[Math.min(WORDS.length,Math.max(1,v))-1],f=()=>$("list").querySelector(`[data-id="${w.id}"]`);
+  if(!f()){$("find").value="";filter("")}$("ixno").value="";$("ix").close();f().scrollIntoView();const x=f().querySelector(".x");if(x.getAttribute("aria-expanded")==="false")x.click()};
+// 今日やる
+function plan(){
+  const r=review(),k=weak(),x=LS.get("sess");
+  $("rn").textContent=loaded?r.length:"–";$("rt").textContent=!loaded||r.length?"前回間違えた単語":"前回間違えた単語はありません";$("rb").hidden=!r.length;
+  $("weak").hidden=!k.length;$("weak").textContent=`正の字が多い順にテスト（${k.length}語）`;
+  $("resume").hidden=!(loaded&&x&&x.i<x.ids.length);if(x)$("resume").textContent=`途中の続きから（${x.i}/${x.ids.length}）`;
+}
+$("look").onclick=()=>{$("find").value="";bf="prev";prevSet=new Set(review().map(w=>w.id));show("book");scrollTo(0,0)};
+$("dorev").onclick=()=>begin(review().map(w=>w.id));
+$("stg").innerHTML=`<option value="">番号を自分で決める</option>`+STAGES.map(s=>`<option value="${s.from}-${s.to}">${s.name}（${s.from}〜${s.to}）</option>`).join("");
+const cfg=LS.get("cfg")||{from:1,to:50,flt:"all",ord:"no"};
+for(const k in cfg)if($(k))$(k).value=cfg[k];$("from").max=$("to").max=WORDS.length;
+const sync=()=>{const v=$("from").value+"-"+$("to").value;$("stg").value=STAGES.some(s=>s.from+"-"+s.to===v)?v:""};
+$("stg").onchange=e=>{if(e.target.value)[$("from").value,$("to").value]=e.target.value.split("-")};$("from").oninput=$("to").oninput=sync;sync();
+$("start").onclick=()=>{
+  const lim=v=>Math.min(WORDS.length,Math.max(1,v|0));let a=lim($("from").value),b=lim($("to").value);if(a>b)[a,b]=[b,a];
+  $("from").value=a;$("to").value=b;const f=$("flt").value,o=$("ord").value;LS.set("cfg",{from:a,to:b,flt:f,ord:o});
+  const ids=WORDS.filter(w=>w.no>=a&&w.no<=b&&(f==="all"||f==="miss"&&sum(w)||f==="mark"&&st(w.id).m||f==="new"&&!st(w.id).log.length)).map(w=>w.id);
+  if(!ids.length){$("msg").textContent="その条件に合う単語がありません。範囲か「出す単語」を変えてください。";scrollTo(0,0);return}
+  if(o==="rnd")for(let i=ids.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[ids[i],ids[j]]=[ids[j],ids[i]]}
+  if(o==="tally")ids.sort((x,y)=>sum(W[y])-sum(W[x]));
+  begin(ids);
+};
+$("weak").onclick=()=>begin(weak().map(w=>w.id));
+$("resume").onclick=()=>{D=LS.get("sess");D.ids=D.ids.filter(i=>W[i]);D.prev=null;$("msg").textContent="";show("drill")};
+function begin(ids){if(!ids.length||!loaded)return;D={ids,i:0,miss:[],prev:null};LS.set("sess",D);$("msg").textContent="";show("drill");scrollTo(0,0)}
+// 判定
+const bare=s=>s.toLowerCase().trim().replace(/[¿?¡!.,]/g,"").replace(/\s+/g," ");
+function flat(s){return bare(s).replace(/ñ/g,"\u0001").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\u0001/g,"ñ")}
+const art=s=>s.match(/^(el|la|los|las) /)?.[1]||"",noart=s=>s.replace(/^(el|la|los|las) /,"");
+function lev(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]}
+function judge(w,inp){
+  const a=bare(inp.normalize("NFC")),b=bare(w.es);
+  if(!a)return[0,"recall","答えなし"];
+  if(a===b)return[1,"","正解"];
+  if(noart(a)===noart(b)&&/男女/.test(w.ja)&&art(a))return[1,"","正解（el と la の両方で使う）"];
+  if(noart(a)===noart(b))return art(a)?[0,"article",`冠詞が違う。正しくは ${art(b)}`]:[1,"article",`単語は正解。冠詞 ${art(b)} も一緒に覚えよう`];
+  if(noart(flat(a))===noart(flat(b)))return[1,"accent","綴りは正解。アクセント記号の位置だけ確認"];
+  if(w.syn&&w.syn.split(",").some(s=>noart(flat(s.replace(/（.*?）/g,"")))===noart(flat(a))))return[1,"","類義語なので意味は正解。見出し語も覚えよう"];
+  return lev(noart(flat(a)),noart(flat(b)))<=(b.length>6?2:1)?[0,"spell","惜しい。綴りが違う"]:[0,"recall","別の単語"];
+}
+// テスト（日本語・英語 → スペイン語）
+function drill(){
+  const el=$("drill"),N=D.ids.length;
+  if(D.i>=N){
+    LS.set("sess",null);const m=D.miss;
+    el.innerHTML=`<p class="big">${N-m.length}<span style="font-size:32px;letter-spacing:0"> / ${N}</span></p><p>言えた単語</p>${m.length?`<h2 class="h">間違えた${m.length}語</h2>${m.map(row).join("")}<button class="go" id="again" style="margin-top:24px">間違えた単語だけもう一度</button>`:""}<button class="ol" id="fin" style="margin-top:10px">終わる</button>`;
+    if(m.length)$("again").onclick=()=>begin([...m]);$("fin").onclick=()=>show("plan");return;
+  }
+  const w=W[D.ids[D.i]];D.ids.slice(D.i,D.i+4).forEach(near);
+  el.innerHTML=`<div class="pg"><span>${D.i+1} / ${N}</span><span><button id="undo" ${D.prev?"":"disabled"} style="margin-right:18px">1つ戻る</button><button id="quit">中断</button></span></div><div class="pb"><i style="width:${D.i/N*100}%"></i></div><form id="fm"><p class="q" lang="en">${esc(w.en)}</p><p style="font-size:17px;margin-bottom:clamp(20px,6vh,56px)">${esc(w.ja)}</p><label class="sub" for="ans">声に出してから綴りを打つ</label><input id="ans" lang="es" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><div class="acc">${[..."áéíóúñ"].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join("")}</div><button class="go">答えを見る</button></form><div id="res"></div>`;
+  const a=$("ans");a.focus({preventScroll:true});
+  el.querySelector(".acc").onclick=e=>{const c=e.target.dataset.c;if(c){a.setRangeText(c,a.selectionStart,a.selectionEnd,"end");a.focus()}};
+  $("quit").onclick=()=>show("plan");
+  $("undo").onclick=()=>{const p=D.prev;if(!p)return;S[p.id]=p.s;save(p.id);D.i--;D.miss=p.miss;D.prev=null;LS.set("sess",D);drill()};
+  $("fm").onsubmit=e=>{e.preventDefault();
+    const[ok,er,tx]=judge(w,a.value),typed=a.value;$("fm").hidden=true;play("w",w.id);
+    $("res").innerHTML=`<p class="es" lang="es"><b class="k m${st(w.id).m}" data-hl="${w.id}" style="font-weight:400">${esc(w.es)}</b> ${spk("w",w.id,"単語")}</p><p style="margin-top:10px">${esc(w.ja)}</p><p class="ver" style="margin-top:18px">${esc(tx)}</p>${typed&&bare(typed)!==bare(w.es)?`<p class="sub">入力：${esc(typed)}</p>`:""}<div class="two" style="margin-bottom:18px"><button id="g0" class="${ok?"ol":"go"}">言えなかった</button><button id="g1" class="${ok?"go":"ol"}">言えた</button></div>${detail(w,0)}`;
+    const g=v=>{const c=st(w.id),t=day();D.prev={id:w.id,s:JSON.parse(JSON.stringify(c)),miss:[...D.miss]};
+      if(!v){if(!c.log.some(l=>l.startsWith(t+":0")))c.t++;D.miss.push(w.id)}
+      c.log=[...c.log,[t,v,er||(v?"":"recall")].join(":")].slice(-60);D.i++;LS.set("sess",D);save(w.id);drill();scrollTo(0,0)};
+    $("g0").onclick=()=>g(0);$("g1").onclick=()=>g(1);$(ok?"g1":"g0").focus({preventScroll:true});
+  };
+}
+const row=id=>{const w=W[id];return`<div class="wk"><span>${mark(st(id).t)}</span><span lang="es"><b class="k m${st(id).m}">${esc(w.es)}</b></span><span class="sub">${esc(w.ja)}</span><span>${mark(st(id).r)}</span></div>`};
+// 記録の引っ越し：文字としてコピーし、別の端末やブラウザの単語帳に貼り付ける。同じ単語は多いほうの正の字を残す
+const MOVE=`<h2 class="h">記録を移す</h2><p class="sub">別の端末やブラウザで続きをやるとき用。コピーした文字を、移す先のこの欄に貼り付ける。</p><div class="two"><button class="ol" id="mvc">記録をコピー</button><button class="ol" id="mvi">読み込む</button></div><textarea id="mvt" rows="2" aria-label="移す記録" placeholder="ここに貼り付け" style="margin-top:14px" autocomplete="off" autocapitalize="none" spellcheck="false"></textarea><p class="sub" id="mvm" role="status" style="margin-top:8px"></p>`;
+const used=c=>c.t||c.r||c.m||c.n||c.log.length||c.rl.length;
+document.addEventListener("click",async e=>{
+  if(!loaded)return;
+  if(e.target.id==="mvc"){
+    const o={};for(const k in S)if(used(S[k]))o[k]=S[k];const n=Object.keys(o).length,x="TANGO1"+JSON.stringify(o);
+    if(!n){$("mvm").textContent="コピーする記録がまだありません。";return}
+    try{await navigator.clipboard.writeText(x);$("mvm").textContent=`${n}語の記録をコピーしました。`}
+    catch{$("mvt").value=x;$("mvt").select();$("mvm").textContent="自動でコピーできませんでした。上の文字を長押しで全部コピーしてください。"}
+  }
+  if(e.target.id==="mvi"){
+    let o;try{const v=$("mvt").value.trim();if(!v.startsWith("TANGO1"))throw 0;o=JSON.parse(v.slice(6));if(!o||typeof o!=="object")throw 0}catch{$("mvm").textContent=$("mvt").value.trim()?"この文字は単語帳の記録として読めません。もう一度コピーし直してください。":"先に、コピーした記録を上の欄に貼り付けてください。";return}
+    const uni=(a,b)=>[...new Set([...a,...b])].sort((x,y)=>x.slice(0,10)<y.slice(0,10)?-1:x.slice(0,10)>y.slice(0,10)?1:0).slice(-60),ids=Object.keys(o).filter(i=>W[i]);
+    for(const i of ids){const a=st(i),b=norm(o[i]);S[i]={t:Math.max(a.t,b.t),r:Math.max(a.r,b.r),m:a.m||b.m,n:a.n||b.n,log:uni(a.log,b.log),rl:uni(a.rl,b.rl)}}
+    if(db)for(const i of ids)await save(i);else LS.set("rec",S);
+    data();$("mvm").textContent=`${ids.length}語の記録を読み込みました。`;
+  }
+});
+// 記録
+function data(){
+  const days={},er={recall:0,spell:0,accent:0,article:0},stg=STAGES.map(()=>0);let seen=0,fix=0,L=0,R=0;
+  for(const w of WORDS){const f={};L+=st(w.id).t;R+=st(w.id).r;
+    for(const l of st(w.id).log){const[d,o,e]=l.split(":");if(e==="hand")continue;if(!(d in f))f[d]=[+o,e]}
+    const k=Object.keys(f).sort();if(k.length)seen++;
+    if(k.length>1&&f[k.at(-1)][0]&&f[k.at(-2)][0]){fix++;stg[STAGES.findIndex(s=>w.no<=s.to)]++}
+    for(const d of k){(days[d]??=[0,0])[0]++;days[d][1]+=f[d][0];if(f[d][1]in er)er[f[d][1]]++}}
+  if(!seen&&!L&&!R){$("data").innerHTML=`<p class="big">0</p><p>まだ記録がありません。単語帳で端に印を付けるか、テストをすると、苦手がここに出ます。</p>`+MOVE;return}
+  const T=[...Array(14)].map((_,i)=>day(i-13)),mx=Math.max(1,...T.map(d=>days[d]?.[0]||0)),em=Math.max(1,...Object.values(er)),sm=Math.max(1,L,R);
+  const hb=(n,v,m,t)=>`<div class="hb"><span>${n}</span><span><i style="width:${v/m*100}%"></i></span><span>${t}</span></div>`,td=days[day()];
+  $("data").innerHTML=`<p class="big">${fix}<span style="font-size:32px;letter-spacing:0"> / ${WORDS.length}</span></p><p>定着した単語</p><p class="sub">テストで、別の日に2回続けて言えた単語。${td?`今日の正答率は${Math.round(td[1]/td[0]*100)}%。`:""}</p>
+<h2 class="h">どっちが弱いか</h2>${hb("左：西語が出ない",L,sm,L+"画")}${hb("右：意味が出ない",R,sm,R+"画")}
+<h2 class="h">苦手な単語</h2>${weak().slice(0,15).map(w=>row(w.id)).join("")||`<p>正の字が付いた単語はありません。</p>`}
+<h2 class="h">この14日のテスト</h2><div class="days">${T.map(d=>{const x=days[d]||[0,0];return`<div><span>${x[0]||""}</span><i style="height:${x[0]/mx*78}%"><u style="height:${x[0]?x[1]/x[0]*100:0}%"></u></i><span>${+d.slice(8)}</span></div>`}).join("")}</div><p class="sub">高さが解いた語数、濃い部分が言えた語数。</p>
+<h2 class="h">テストのつまずき方</h2>${[["recall","思い出せない"],["spell","綴り"],["accent","アクセント"],["article","冠詞"]].map(([k,n])=>hb(n,er[k],em,er[k]+"回")).join("")}
+<h2 class="h">ステージごとの定着</h2>${STAGES.map((s,i)=>{const n=s.to-s.from+1;return hb(s.name,stg[i],n,`${stg[i]}/${n}`)}).join("")}`+MOVE;
+}
+// 共通
+const pos={};
+function show(v){if(view!==v)pos[view]=scrollY;view=v;for(const s of["plan","drill","book","data"])$(s).hidden=s!==v;document.querySelectorAll("nav button").forEach(b=>b.dataset.v===(v==="drill"?"plan":v)?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));({plan,drill,book,data})[v]()}
+document.querySelector("nav").onclick=e=>{const v=e.target.dataset.v;if(!v)return;const same=v===view;show(v);LS.set("view",v);scrollTo(0,same?0:v==="book"?pos.book||0:0)};
+let lastAu="",slow=false;
+const on=b=>{document.querySelectorAll(".sp.on").forEach(y=>y.classList.remove("on"));b?.classList.add("on")};
+au.onended=()=>on();
+// 見えている単語の音声を先に読み込んでおく
+let idle;const warm=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(view==="book")for(const y of[150,innerHeight-60]){const w=document.elementFromPoint(innerWidth/2,y)?.closest(".w");if(w)near(w.dataset.id)}},250)};
+addEventListener("scroll",warm,{passive:true});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const x=b.dataset;
+  if(x.au){slow=lastAu===x.au&&!slow;lastAu=x.au;on(b);play(...x.au.split(":"),slow?.65:1)}
+  if(x.mk&&loaded){const[id,v]=x.mk.split(":"),s=st(id);s.m=s.m===+v?0:+v;b.parentElement.querySelectorAll("[data-mk]").forEach(y=>y.setAttribute("aria-pressed",+y.dataset.mk.split(":")[1]===s.m));document.querySelectorAll(`[data-hl="${id}"]`).forEach(y=>y.className="k m"+s.m);later(id)}});
+const note=e=>{const id=e.target.dataset?.note;if(!id||!loaded)return;const s=st(id);if(s.n===e.target.value)return;s.n=e.target.value;later(id)};
+document.addEventListener("input",note);document.addEventListener("change",note);
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view==="book")heights()},200)});document.fonts?.ready.then(()=>{if(view==="book")heights()});
+show(["plan","data"].includes(LS.get("view"))?LS.get("view"):"book");boot();
+}
+</script>
+<script>
+// どこでも・オフラインで動くようにする
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage("fill")).catch(()=>{});
+navigator.storage?.persist?.().catch(()=>{});
+</script></body></html>
