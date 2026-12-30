@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 音声を作る道具一式を .audio/ に入れる（約1GB。Git には入れない）。Python 3 と ffmpeg が必要。
+# 音声を作る道具一式を .audio/ に入れる（約2GB。Git には入れない）。Python 3 と ffmpeg が必要。
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 command -v ffmpeg >/dev/null || { echo "ffmpeg を先に入れてください（例: sudo apt-get install -y ffmpeg / brew install ffmpeg）"; exit 1; }

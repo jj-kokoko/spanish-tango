@@ -34,7 +34,7 @@
 キーは `p0001`＝フレーズ、`w0001`＝単語、`x0001`＝例文。mp3 を base64 にして `audio{(番号−1)÷25の整数部分}.json` に入れる。動詞は `p` を使わない（古い `p` が残っているが、鳴らない）。
 
 ```bash
-bash tools/audio/setup.sh                        # 最初だけ。約1GB、ffmpeg が必要
+bash tools/audio/setup.sh                        # 最初だけ。約2GB、ffmpeg が必要
 .venv/bin/python tools/audio/generate.py --list  # 作り直す対象を見る
 .venv/bin/python tools/audio/generate.py         # 文が変わったものだけ作る
 .venv/bin/python tools/audio/generate.py --check w0563   # 今の音声を聞き取らせる
