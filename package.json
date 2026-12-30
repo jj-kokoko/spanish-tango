@@ -1,0 +1,17 @@
+{
+  "name": "spanish-tango",
+  "version": "1.0.0",
+  "private": true,
+  "description": "スペイン語単語帳（ビルド不要の静的サイト）",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "npm run test:data && npm run test:app",
+    "test:data": "node --test tests/data.test.mjs",
+    "test:app": "playwright test",
+    "check:version": "node tools/check-version.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
