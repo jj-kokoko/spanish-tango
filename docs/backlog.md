@@ -2,17 +2,6 @@
 
 上から順におすすめ。1つを1つの PR にする。終わったら、ここから消す。
 
-## 2. A1の足りない単語を足す
-
-セルバンテス協会のA1の語彙と比べて、まだ入っていない候補。601番から足す。
-
-> bigote, oscuro, antipático, sociable, firmar, dirección, avenida, paseo, nacionalidad, alemán, marroquí, viudo, separado, divorciado, profesión, merienda, merendar, bocadillo, paella, bar, instituto, director, actividad, unidad, goma, fotocopia, estantería, pizarra, discoteca, circo, esquiar, baloncesto, sello, postal, quiosco, punto, terraza, lavabo, euro, céntimo, bombero, plano, camping, puerto, conductor, aparcamiento, capital, presidente, rey, reina, exposición, monumento, catedral, actriz, religión
-
-- 優先は、自分のことを話す・書類に書く語（dirección, nacionalidad, profesión, divorciado など）。
-- スペイン寄りの語（aparcamiento, sello, bocadillo など）は、中南米の言い方も載せる。
-- 音声の道具が必要。環境の設定で `--words` を付ける。
-- 手順は `docs/data-and-audio.md`。
-
 ## 3. 活用の練習
 
 今は1つの動詞につき1つの主語しか出てこない。A1に必要な現在形を、全部の主語で練習できるようにする。
@@ -35,7 +24,7 @@ A1に必要な7つを、短い説明と練習で学べるようにする。1つ�
 6. gustar と再帰動詞
 7. 動詞＋原形（querer / poder / tener que / ir a）
 
-- 例は、できるだけ単語帳にある600語で作る。
+- 例は、できるだけ単語帳にある655語で作る。
 - タブを増やすか別のページにするかは、案を見せて決めてもらう。
 
 ## 5. 記録のバックアップと同期

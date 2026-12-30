@@ -104,6 +104,20 @@ test("旧版から引き継ぎ、画面だけの更新は音声通信0回、更�
   expect(site.requests).toEqual([]);
 });
 
+test("600語を保存済みなら、601番からの音声だけを追加で取得する", async ({ page, site }) => {
+  const oldCount = 600 / 25;
+  site.sw = source.replace(/const AUDIO_HASHES = \[.*?\];/s,
+    `const AUDIO_HASHES = ${JSON.stringify(hashes.slice(0, oldCount))};`)
+    .replace(/const VERSION = ".*?"/, 'const VERSION = "tango-2026-12-30"');
+  await update(page);
+  await waitForAudio(page, oldCount);
+  site.requests.length = 0;
+  site.sw = source;
+  await update(page);
+  await waitForAudio(page);
+  expect(site.requests).toEqual(files.slice(oldCount));
+});
+
 test("1ファイルだけ変えたら1回だけ取り直し、新しい内容を返す", async ({ page, site }) => {
   await update(page);
   await waitForAudio(page);
