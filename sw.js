@@ -1,5 +1,5 @@
 // 中身を更新したら VERSION を変える（音声を変えたら node tools/update-audio-hashes.mjs も実行）
-const VERSION = "tango-2026-12-30";
+const VERSION = "tango-2026-12-30-a1";
 const CORE = ["./", "index.html", "words.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 const AUDIO_CACHE = "tango-audio";
 const AUDIO_HASHES = [
@@ -26,7 +26,10 @@ const AUDIO_HASHES = [
   "bdd5ad0e3dc50f267f1fe2b0979a033fb285125776ea8899d96c72d0fc2cd3aa",
   "526768462afdb1065ebac564479a0bb4f7ea288d3226415db1b9e643a8d9dd5b",
   "bdc672382242bb2a0df38884327d60cf668ee655e44061dfb8fd3765d4e45f27",
-  "6b6804e3b2981f9cacc351019ee21e2fdce9a0f40deca840a378e42fbf91fc22"
+  "6b6804e3b2981f9cacc351019ee21e2fdce9a0f40deca840a378e42fbf91fc22",
+  "b6e0add8b99264e6f5af09531c0638690725e427c662794768f0b570e21edec5",
+  "fa2dfc4f59d91dab1723d7e57b03cd8bb6270d30a3da48f954a21760563f3733",
+  "1401f65a23c5b146f48e82171ea866661cd28c0603a22ea84a4146c47036dda4"
 ];
 const audioFiles = new Map(AUDIO_HASHES.map((hash, i) => [
   new URL(`audio${i}.json`, self.registration.scope).href, hash

@@ -17,7 +17,13 @@ const STAGES = [
   { name: "自然・天気・遊び", from: 475, to: 509 },
   { name: "動詞 2", from: 510, to: 549 },
   { name: "形容詞 2", from: 550, to: 572 },
-  { name: "疑問詞・つなぎ 2", from: 573, to: 600 }
+  { name: "疑問詞・つなぎ 2", from: 573, to: 600 },
+  { name: "自己紹介・書類", from: 601, to: 612 },
+  { name: "動詞 3", from: 613, to: 615 },
+  { name: "学校・職業", from: 616, to: 626 },
+  { name: "食事・遊び", from: 627, to: 635 },
+  { name: "街歩き・旅", from: 636, to: 647 },
+  { name: "国・文化", from: 648, to: 655 }
 ];
 // 単語帳に出す短いフレーズ（WORDSと同じ順）。*で囲んだ部分が見出し語
 const PHRASES = `
@@ -621,6 +627,61 @@ té *o* café|お茶*か*コーヒー
 dormir *bien*|*よく*眠る
 cantar *mal*|*下手に*歌う
 muchas *gracias*|どうも*ありがとう*
+mi *dirección* actual|今の*住所*
+de *nacionalidad* japonesa|日本*国籍*の
+médico de *profesión*|*職業*は医師
+estar *divorciado*|*離婚している*
+estar *separado*|*別居している*
+un hombre *viudo*|*妻と死別した*男性
+un amigo *alemán*|*ドイツ人の*友達
+la comida *marroquí*|*モロッコの*料理
+un *bigote* negro|黒い*口ひげ*
+azul *oscuro*|*濃い*青
+una persona *sociable*|*社交的な*人
+un vecino *antipático*|*感じの悪い*隣人
+*firmar* aquí|ここに*署名する*
+*merendar* en casa|家で*おやつを食べる*
+*esquiar* en invierno|冬に*スキーをする*
+ir al *instituto*|*中等学校*に通う
+el *director* de la escuela|学校の*校長*
+una *actividad* en grupo|グループでの*活動*
+la primera *unidad*|最初の*単元*
+una *goma* de borrar|*消しゴム*一つ
+hacer una *fotocopia*|*コピー*を取る
+una *estantería* de madera|木製の*棚*
+mirar la *pizarra*|*黒板*を見る
+un *bombero* joven|若い*消防士*
+el *conductor* del autobús|バスの*運転手*
+una *actriz* de cine|映画*女優*
+la hora de la *merienda*|*おやつ*の時間
+un *bocadillo* de jamón|ハムの*バゲットサンド*
+una *paella* de mariscos|魚介の*パエリア*
+el *bar* de la esquina|角の*バル*
+comer en la *terraza*|*テラス席*で食べる
+bailar en la *discoteca*|*クラブ*で踊る
+las entradas para el *circo*|*サーカス*のチケット
+un partido de *baloncesto*|*バスケ*の試合
+un *camping* junto al mar|海辺の*キャンプ場*
+una *avenida* ancha|幅の広い*大通り*
+el *paseo* junto al río|川沿いの*遊歩道*
+un *sello* de correos|郵便*切手*
+escribir una *postal*|*絵はがき*を書く
+un *quiosco* de prensa|新聞の*売店*
+*punto* com|*ドット*コム
+lavarse las manos en el *lavabo*|*洗面台*で手を洗う
+un *euro* por persona|一人1*ユーロ*
+una moneda de un *céntimo*|1*セント*硬貨
+un *plano* de la ciudad|街の*地図*
+llegar al *puerto*|*港*に着く
+el *aparcamiento* del hotel|ホテルの*駐車場*
+la *capital* de España|スペインの*首都*
+el *presidente* del país|その国の*大統領*
+el *rey* de España|スペインの*国王*
+una *reina* joven|若い*女王*
+una *exposición* de fotos|写真の*展覧会*
+un *monumento* famoso|有名な*記念碑*
+visitar la *catedral*|*大聖堂*を訪れる
+estudiar *religión*|*宗教*を学ぶ
 `.trim().split("\n").map(l => l.split("|"));
 // 動詞は活用した文を主役にする。番号|文（*活用形*）|訳|主語。文はそのまま例文にもなる
 const VERBS = Object.fromEntries(`
@@ -714,6 +775,9 @@ const VERBS = Object.fromEntries(`
 547|¿Cuánto *cuesta*?|*いくらですか*？|él / ella
 548|Hoy *llueve* mucho.|今日はたくさん*雨が降っています*。|él / ella
 549|En enero *nieva* aquí.|ここは1月に*雪が降ります*。|él / ella
+613|¿Dónde *firmo*?|どこに*署名すればいい*ですか？|yo
+614|*Meriendo* fruta por la tarde.|午後に果物を*おやつに食べます*。|yo
+615|Mi hermana *esquía* los domingos.|姉は日曜日に*スキーをします*。|él / ella
 `.trim().split("\n").map(l => l.split("|")).map(v => [v[0], v]));
 const WORDS = `
 ser|to be (identity, trait)|〜である（性質・身分）|Soy estudiante.|私は学生です。|||el ser 存在
@@ -1316,6 +1380,61 @@ si|if|もし〜なら|Si llueve, no salgo.|雨が降ったら出かけません�
 bien|well|よく、元気に|Estoy bien, gracias.|元気です、ありがとう。||mal|bueno 良い
 mal|badly|悪く、下手に|Canto muy mal.|歌がとても下手です。||bien|malo 悪い
 gracias|thank you|ありがとう|Muchas gracias.|どうもありがとうございます。|||agradecer 感謝する
+la dirección|home address|住所|¿Cuál es tu dirección?|住所はどこですか？|el domicilio||la dirección postal 郵便物の宛先
+la nacionalidad|nationality|国籍|Tengo doble nacionalidad.|私は二重国籍です。|||nacional 国の
+la profesión|profession|職業|¿Cuál es su profesión?|ご職業は何ですか？|||profesional 専門職の
+divorciado|divorced (male)|離婚している（男性）|Estoy divorciado y tengo una hija.|私は離婚していて、娘が一人います。|||divorciada 女性形 / el divorcio 離婚
+separado|separated from one's spouse (male)|配偶者と別居している（男性）|Mi hermano está separado.|兄は配偶者と別居しています。|||separada 女性形 / separarse 別れる
+viudo|widowed (male)|妻と死別した（男性）|Mi abuelo es viudo.|祖父は妻と死別しています。|||viuda 女性形
+alemán|German (male)|ドイツの、ドイツ人（男性）|Mi vecino es alemán.|隣の人はドイツ人です。|||alemana 女性形 / Alemania ドイツ
+marroquí|Moroccan|モロッコの、モロッコ人（男女同形）|Mi amiga es marroquí.|私の友達はモロッコ人です。|||Marruecos モロッコ
+el bigote|mustache|口ひげ|Mi padre tiene bigote.|父は口ひげを生やしています。|||la barba あごひげ
+oscuro|dark (color)|色が濃い、暗い|Mi coche es de color azul oscuro.|私の車は濃い青色です。||claro|
+sociable|sociable|社交的な|Mi hermana es muy sociable.|姉はとても社交的です。|||
+antipático|unfriendly|感じの悪い|El nuevo jefe es un poco antipático.|新しい上司は少し感じが悪いです。||simpático|
+firmar|to sign a document|署名する|¿Dónde firmo?|どこに署名すればいいですか？|||la firma 署名
+merendar|to have an afternoon snack|午後におやつを食べる|Meriendo fruta por la tarde.|午後に果物をおやつに食べます。|||la merienda おやつ
+esquiar|to ski|スキーをする|Mi hermana esquía los domingos.|姉は日曜日にスキーをします。|||el esquí スキー
+el instituto|secondary school (Spain)|中等学校（スペイン）|Mi hijo va al instituto en Madrid.|息子はマドリードの中等学校に通っています。|||la secundaria 中学校（メキシコ） / la preparatoria 高校（メキシコ）
+el director|school principal (male)|校長（男性）|El director habla con los padres.|校長先生が保護者と話しています。|||la directora 女性の校長
+la actividad|activity|活動|¿Qué actividades hay hoy?|今日はどんな活動がありますか？|||activo 活動的な
+la unidad|unit of a textbook|教科書の単元|Hoy empezamos la unidad tres.|今日は第3単元を始めます。|||
+la goma|eraser|消しゴム|¿Tienes una goma de borrar?|消しゴムを持っていますか？|el borrador（中南米の一部）, la goma de borrar||borrar 消す
+la fotocopia|photocopy|コピーしたもの、複写|Necesito una fotocopia de mi pasaporte.|パスポートのコピーが必要です。|||fotocopiar コピーする
+la estantería|shelving unit|棚、本棚|Los libros están en la estantería.|本は本棚にあります。|||el estante 棚板 / el librero 本棚（メキシコ）
+la pizarra|blackboard|教室の黒板|La profesora escribe en la pizarra.|先生は黒板に書いています。|el pizarrón（メキシコなど）||
+el bombero|firefighter (male)|消防士（男性）|Mi tío es bombero.|おじは消防士です。|||la bombera 女性の消防士
+el conductor|driver (male)|運転手（男性）|El conductor abre la puerta.|運転手がドアを開けます。|el chofer（メキシコなど）||la conductora 女性の運転手 / conducir 運転する
+la actriz|actress|女優|Mi prima quiere ser actriz.|いとこは女優になりたいと思っています。|||el actor 俳優
+la merienda|afternoon snack|午後のおやつ|Hoy tenemos pan y fruta para la merienda.|今日のおやつはパンと果物です。|||merendar おやつを食べる
+el bocadillo|sandwich in a bread roll (Spain)|バゲットなどで具を挟んだサンドイッチ（スペイン）|Quiero un bocadillo de queso.|チーズのバゲットサンドをください。|la torta（メキシコの似た料理）||
+la paella|paella|パエリア|Los domingos comemos paella en casa.|日曜日は家でパエリアを食べます。|||el arroz 米
+el bar|bar, café-bar|バル、バー|Tomamos un café en el bar.|私たちはバルでコーヒーを飲みます。|||
+la terraza|outdoor seating area|店のテラス席|¿Hay una mesa libre en la terraza?|テラス席に空いているテーブルはありますか？|||
+la discoteca|dance club|ダンスクラブ、ディスコ|Esta noche vamos a la discoteca.|今夜はクラブに行きます。|el antro（メキシコの口語）||
+el circo|circus|サーカス|Los niños quieren ir al circo.|子どもたちはサーカスに行きたがっています。|||
+el baloncesto|basketball|バスケットボール|Juego al baloncesto con mis amigos.|友達とバスケットボールをします。|el básquetbol（メキシコなど）||
+el camping|campsite|キャンプ場|El camping está cerca del lago.|キャンプ場は湖の近くです。|el campin（別の綴り）, la zona de acampada||acampar キャンプをする
+la avenida|avenue|大通り|El banco está en la avenida principal.|銀行はメインストリートにあります。|||
+el paseo|promenade|遊歩道、並木道|Hay muchos árboles en este paseo.|この遊歩道には木がたくさんあります。|||dar un paseo 散歩する
+el sello|postage stamp (Spain)|切手（スペイン）|Necesito un sello para esta carta.|この手紙に貼る切手が必要です。|el sello de correos, la estampilla（後者はメキシコなど）||
+la postal|postcard|絵はがき|Te mando una postal desde Madrid.|マドリードから絵はがきを送るね。|la tarjeta postal||
+el quiosco|newsstand, kiosk|新聞などの売店|Compro el periódico en el quiosco.|売店で新聞を買います。|el kiosco（別の綴り）||el puesto de periódicos 新聞売り場（メキシコなど）
+el punto|dot in an email address|ドット、点（メールアドレスなど）|Hay un punto entre mi nombre y mi apellido.|名前と名字の間にドットがあります。|||la arroba アットマーク
+el lavabo|bathroom sink|洗面台|El jabón está en el lavabo.|石けんは洗面台にあります。|el lavamanos（中南米など）||
+el euro|euro|ユーロ|El café cuesta un euro.|コーヒーは1ユーロです。|||el céntimo ユーロの100分の1
+el céntimo|euro cent|セント（100分の1ユーロ）|Un euro son cien céntimos.|1ユーロは100セントです。|||el centavo センタボ（メキシコペソの100分の1）
+el plano|street map|市街図、見取り図|¿Tiene un plano del centro?|中心街の地図はありますか？|||el mapa 地図
+el puerto|seaport|港|Hay tres barcos en el puerto.|港に船が3隻あります。|||
+el aparcamiento|parking lot (Spain)|駐車場（スペイン）|¿Hay un aparcamiento cerca de aquí?|この近くに駐車場はありますか？|el estacionamiento（メキシコなど）||estacionar 駐車する（中南米） / aparcar 駐車する（スペイン）
+la capital|capital city|首都|Tokio es la capital de Japón.|東京は日本の首都です。|||el capital 資本（男性名詞）
+el presidente|president of a country (male)|大統領（男性）|El presidente habla en la televisión.|大統領がテレビで話しています。|||la presidenta 女性の大統領
+el rey|king|国王|El rey vive en un palacio.|国王は宮殿に住んでいます。|||la reina 女王
+la reina|queen|女王、王妃|La reina visita una escuela.|女王が学校を訪れます。|||el rey 国王
+la exposición|exhibition|展覧会|La exposición termina mañana.|展覧会は明日終わります。|||exponer 展示する
+el monumento|monument|記念碑、記念建造物|El monumento está en la plaza.|記念碑は広場にあります。|||
+la catedral|cathedral|大聖堂|¿A qué hora abre la catedral?|大聖堂は何時に開きますか？|||la iglesia 教会
+la religión|religion|宗教|En mi país hay varias religiones.|私の国にはいくつかの宗教があります。|||religioso 宗教の
 `.trim().split("\n").map((l, i) => {
   const [es, en, ja, ex, exja, syn, ant, fam] = l.split("|");
   const no = i + 1, v = VERBS[no], [ph, pj] = v ? [v[1], v[2]] : PHRASES[i], who = v ? v[3] : "";

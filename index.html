@@ -168,7 +168,7 @@ function hit(id,s){
   }
   later(id);
 }
-// 音声は audio0〜23.json（25語ずつ、mp3をbase64で格納。p=フレーズ、w=単語、x=例文）
+// 音声は audio0〜26.json（25語ずつ、mp3をbase64で格納。p=フレーズ、w=単語、x=例文）
 const au=new Audio(),clip={},packs={};let turn=0;
 const pack=c=>packs[c]??=fetch(`audio${c}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(([d])=>{for(const k in d)clip[k]=URL.createObjectURL(new Blob([Uint8Array.from(atob(d[k]),x=>x.charCodeAt(0))],{type:"audio/mpeg"}))}).catch(e=>{delete packs[c];throw e});
 const near=id=>pack((W[id].no-1)/25|0).catch(()=>{});

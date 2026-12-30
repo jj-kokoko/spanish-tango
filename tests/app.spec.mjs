@@ -75,6 +75,44 @@ test("動詞は活用した文が主役で、シンプル表示でも原形が�
   await expect(page.locator('[data-id="w0001"] .inf')).toContainText("yo の形");
 });
 
+test("追加した動詞も活用文で学び、テストでは原形で答える", async ({ page }) => {
+  await seed(page);
+  await page.goto("./");
+  const row = page.locator('[data-id="w0614"]');
+  await expect(row.locator(".a .k").first()).toHaveText("Meriendo");
+  await expect(row.locator(".inf")).toContainText("merendar");
+  await expect(row.locator(".inf")).toContainText("yo の形");
+  await page.locator('nav [data-v="plan"]').tap();
+  await page.selectOption("#stg", "613-615");
+  await page.locator("#start").tap();
+  for (const verb of ["firmar", "merendar", "esquiar"]) {
+    await page.fill("#ans", verb);
+    await page.locator("#fm .go").tap();
+    await expect(page.locator(".ver")).toHaveText("正解");
+    await page.locator("#g1").tap();
+  }
+  await expect(page.locator("#drill .big")).toHaveText("3 / 3");
+});
+
+test("追加語のテストで中南米の言い方とフレーズ中の長い形も正解になる", async ({ page }) => {
+  await seed(page);
+  await page.goto("./");
+  await page.locator('nav [data-v="plan"]').tap();
+  for (const [no, answer] of [
+    [620, "la goma de borrar"], [628, "la torta"], [635, "el campin"],
+    [638, "el sello de correos"], [638, "la estampilla"], [647, "el estacionamiento"]
+  ]) {
+    await page.fill("#from", String(no));
+    await page.fill("#to", String(no));
+    await page.locator("#start").tap();
+    await page.fill("#ans", answer);
+    await page.locator("#fm .go").tap();
+    await expect(page.locator(".ver")).toContainText("類義語なので意味は正解");
+    await page.locator("#g1").tap();
+    await page.locator("#fin").tap();
+  }
+});
+
 test("シンプルとくわしくを切り替えられ、次に開いても残る", async ({ page }) => {
   await seed(page);
   await page.goto("./");
@@ -165,4 +203,13 @@ test("一度開けば、電波がなくても表示と音声が動く", async ({
   await page.reload();
   await expect(page.locator(".w")).toHaveCount(await page.evaluate(() => WORDS.length));
   expect(await page.evaluate(() => fetch("audio23.json").then(r => r.ok))).toBe(true);
+  await page.locator("[data-ix]").first().tap();
+  await page.fill("#ixno", "655");
+  await page.locator("#ixf button").tap();
+  await expect(page.locator('[data-id="w0655"] .det')).toContainText("la religión");
+  const clips = await page.evaluate(async () => {
+    const [pack] = await (await fetch("audio26.json")).json();
+    return ["p0655", "w0655", "x0655"].map(key => atob(pack[key]).length);
+  });
+  for (const size of clips) expect(size).toBeGreaterThan(1000);
 });
