@@ -37,55 +37,71 @@ async function digest(response) {
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, "0")).join("");
 }
 
-// 旧版の画面キャッシュを消す前に、内容が一致する音声だけを引き継ぐ。
 async function install() {
   const core = await caches.open(VERSION);
   await core.addAll(CORE.map(u => new Request(u, { cache: "reload" })));
-  const audio = await caches.open(AUDIO_CACHE);
-  for (const name of await caches.keys()) {
-    if (!/^tango-\d{4}-/.test(name) || name === VERSION) continue;
-    const old = await caches.open(name);
-    for (const [url, hash] of audioFiles) {
-      const key = url + "?v=" + hash;
-      if (await audio.match(key)) continue;
-      const res = await old.match(url, { ignoreSearch: true });
-      if (res && await digest(res.clone()) === hash) await audio.put(key, res);
-    }
-  }
   await self.skipWaiting();
 }
 self.addEventListener("install", e => e.waitUntil(install()));
+
+const audioKey = (url, hash) => url + "?v=" + hash;
+async function previousCaches() {
+  return (await caches.keys()).filter(name => /^tango-\d{4}-/.test(name) && name !== VERSION);
+}
+async function previousAudio(old, url, hash) {
+  const res = await old.match(url, { ignoreSearch: true });
+  if (res && await digest(res.clone()) === hash) return res;
+}
+
+// 旧版が使い終わってから1件ずつ移す。空きが足りないときは残りを旧版から読めるようにする。
+async function migrate(name, audio) {
+  const old = await caches.open(name);
+  for (const [url, hash] of audioFiles) {
+    const key = audioKey(url, hash);
+    if (await audio.match(key)) continue;
+    const res = await previousAudio(old, url, hash);
+    if (!res) continue;
+    try { await audio.put(key, res); }
+    catch { return; }
+    await old.delete(url, { ignoreSearch: true });
+  }
+  await caches.delete(name);
+}
 
 // 先読みと再生が重なっても、同じファイルの通信は1回にする。
 const pending = new Map();
 async function loadAudio(url, hash) {
   const cache = await caches.open(AUDIO_CACHE);
-  const key = url + "?v=" + hash;
+  const key = audioKey(url, hash);
   const hit = await cache.match(key);
   if (hit) return hit;
+  for (const name of await previousCaches()) {
+    const old = await previousAudio(await caches.open(name), url, hash);
+    if (old) return old;
+  }
   const res = await fetch(url, { cache: "reload" });
   if (!res.ok || await digest(res.clone()) !== hash) throw new Error(url);
-  await cache.put(key, res.clone());
+  try { await cache.put(key, res.clone()); }
+  catch { /* 保存できなくても、取得できた音声は再生する */ }
   return res;
 }
 function audioResponse(url, hash) {
   if (!pending.has(url)) {
     pending.set(url, loadAudio(url, hash).finally(() => pending.delete(url)));
   }
-  return pending.get(url).then(res => res.clone());
+  return pending.get(url);
 }
 
 async function fill() {
+  const cache = await caches.open(AUDIO_CACHE);
+  const saved = new Set((await cache.keys()).map(req => req.url));
   for (const [url, hash] of audioFiles) {
+    if (saved.has(audioKey(url, hash))) continue;
     try { await audioResponse(url, hash); }
     catch { /* 通信が切れたら、次に開いたときに再試行する */ }
   }
 }
 async function activate() {
-  await self.clients.claim();
-  for (const name of await caches.keys()) {
-    if (/^tango-\d{4}-/.test(name) && name !== VERSION) await caches.delete(name);
-  }
   const audio = await caches.open(AUDIO_CACHE);
   for (const req of await audio.keys()) {
     const url = new URL(req.url);
@@ -93,11 +109,17 @@ async function activate() {
     url.search = "";
     if (audioFiles.get(url.href) !== hash) await audio.delete(req);
   }
-  await fill();
+  for (const name of await previousCaches()) await migrate(name, audio);
+  await self.clients.claim();
+  // 通信が遅くても画面を開けるように、先読みは activate と別のイベントで行う。
+  self.registration.active.postMessage("fill");
 }
 self.addEventListener("activate", e => e.waitUntil(activate()));
 
-self.addEventListener("message", e => { if (e.data === "fill") e.waitUntil(fill()); });
+let filling;
+self.addEventListener("message", e => {
+  if (e.data === "fill") e.waitUntil(filling ??= fill().finally(() => { filling = null; }));
+});
 
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
@@ -105,7 +127,7 @@ self.addEventListener("fetch", e => {
   u.search = "";
   const hash = audioFiles.get(u.href);
   if (hash) {
-    e.respondWith(audioResponse(u.href, hash));
+    e.respondWith(audioResponse(u.href, hash).then(res => res.clone()));
     return;
   }
   const font = /(^|\.)fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
