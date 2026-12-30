@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
@@ -60,8 +61,13 @@ test("必要な音声が全部あり、今の文と同じ内容を読んでい�
 });
 
 test("オフライン用の一覧に、配信するファイルが全部入っている", () => {
-  const sw = read("sw.js"), core = JSON.parse(sw.match(/const CORE = (\[.*?\]);/s)[1]), n = Number(sw.match(/length: (\d+)/)[1]);
+  const sw = read("sw.js"), core = JSON.parse(sw.match(/const CORE = (\[.*?\]);/s)[1]), hashes = JSON.parse(sw.match(/const AUDIO_HASHES = (\[.*?\]);/s)[1]);
   for (const f of core) if (f !== "./") assert.ok(existsSync(new URL(f, root)), f);
-  assert.equal(n, Math.ceil(WORDS.length / 25), "音声ファイルの数");
+  assert.equal(hashes.length, Math.ceil(WORDS.length / 25), "音声ファイルの数");
+  hashes.forEach((hash, i) => {
+    const file = `audio${i}.json`;
+    assert.equal(hash, createHash("sha256").update(readFileSync(new URL(file, root))).digest("hex"),
+      `${file}: node tools/update-audio-hashes.mjs を実行してください`);
+  });
   for (const [, f] of read("index.html").matchAll(/<(?:script|link)[^>]+(?:src|href)="([^":]+)"/g)) assert.ok(core.includes(f), `${f} が CORE にない`);
 });

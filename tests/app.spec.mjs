@@ -157,8 +157,8 @@ test("一度開けば、電波がなくても表示と音声が動く", async ({
   await page.goto("./");
   // caches.open は無ければ作ってしまうので、名前を確かめてから開く
   const saved = () => page.evaluate(async () => {
-    const name = (await caches.keys()).find(k => k.startsWith("tango-"));
-    return name ? (await (await caches.open(name)).keys()).filter(r => /audio\d+\.json$/.test(r.url)).length : 0;
+    const name = (await caches.keys()).find(k => k === "tango-audio");
+    return name ? (await (await caches.open(name)).keys()).filter(r => /audio\d+\.json$/.test(new URL(r.url).pathname)).length : 0;
   });
   await expect.poll(saved, { timeout: 20000 }).toBe(await page.evaluate(() => Math.ceil(WORDS.length / 25)));
   await context.setOffline(true);
